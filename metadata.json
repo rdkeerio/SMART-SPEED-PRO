@@ -1,0 +1,5 @@
+{
+  "name": "Smart Speedometer Pro",
+  "description": "High-accuracy velocity tracking with a futuristic Cyber-Glow aesthetic. Track speed, distance, and trip history with real-time GPS data.",
+  "requestFramePermissions": ["geolocation"]
+}
