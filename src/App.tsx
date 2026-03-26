@@ -29,6 +29,24 @@ export default function App() {
   const { state, trips, startTracking, stopTracking, resetTracking } = useSpeedometer();
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const action = params.get('action');
+    const tab = params.get('tab');
+
+    if (action === 'start') {
+      startTracking();
+    }
+    if (tab === 'history') {
+      setActiveTab('history');
+    }
+    
+    // Clear URL params to prevent re-triggering on refresh
+    if (action || tab) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, []);
+
+  useEffect(() => {
     const timer = setTimeout(() => setShowSplash(false), 2500);
     return () => clearTimeout(timer);
   }, []);
